@@ -13,7 +13,7 @@ def main(
         path_dict:dict=default_paths,
 )->pd.DataFrame:
 
-    warnings.filterwarnings("ignore", category=pd.errors.SettingWithCopyWarning)
+    #warnings.filterwarnings("ignore", category=pd.errors.SettingWithCopyWarning)
     setup_logging(path_dict=path_dict)
     
     pm = ProcessManager(
@@ -23,6 +23,7 @@ def main(
     ras_df = pm.main_process(
         td=timba_data,
         save_file=save_file,
+        validation=True,
     )
 
     logging.shutdown()

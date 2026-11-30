@@ -4,10 +4,12 @@ from timba_trade.core.InputManager import InputManager
 from timba_trade.logic.CalculationManager import CalcManager
 from timba_trade.logic.RAS import RAS
 from timba_trade.core.OutputManager import OutputManager
+from timba_trade.validation.validate_ras_results import run_trade_validation  
 
 import time
 from pathlib import Path
 import pandas as pd
+from datetime import datetime
 import logging
 logger = logging.getLogger(__name__)
 
@@ -23,10 +25,7 @@ class ProcessManager:
         self.start_time = time.time()
         logger.info(process_description)
 
-    def end_process(self, process_description):
-        if self.start_time is None:
-            raise ValueError("The process has not been started. Use `start_process` first.")
-        
+    def end_process(self, process_description):      
         end_time = time.time()
         elapsed_time = round(end_time - self.start_time, 2)
         logger.info(
@@ -34,7 +33,6 @@ class ProcessManager:
         )
 
     def load_timba_process(self,data:pd.DataFrame|None)->pd.DataFrame:
-        
         self.start_process("Beginn to load TiMBA data")
         scen_name = self.path_dict["scen_name"]
         if data is None:
@@ -54,7 +52,12 @@ class ProcessManager:
 
         return baci_data
 
-    def main_process(self, td:pd.DataFrame|None, save_file:bool=True)->pd.DataFrame:
+    def main_process(
+            self, 
+            td:pd.DataFrame|None, 
+            save_file:bool=True,
+            validation:bool=True,
+        )->pd.DataFrame:
         timba_data, scen_name = self.load_timba_process(data=td)
         fao_df = CalcManager(data=timba_data).main().copy()
         fao_df = fao_df[[
@@ -109,6 +112,24 @@ class ProcessManager:
 
             bt_df = RAS().fit(ras_df)
             bt_result = pd.concat([bt_result,bt_df]).reset_index(drop=True)
+
+        if validation:
+                # method="mad",    threshold=100            -> MAD
+                # method="iqr",    threshold=1.5            -> Tukey-Fences
+                # method="zscore", threshold=3              -> z-Score
+                # method="fixed",  threshold=0.05           -> fixed outlier if >=5 % deviation
+
+                vali_results = run_trade_validation(
+                    df=bt_result,
+                    method="mad",
+                    threshold=1.5,
+                    min_abs_dev=0.1,
+                )
+       
+                # save full df as csv
+                filename = f"{datetime.now():%Y-%m-%d_%H-%M-%S}_{scen_name}_trade_validation"
+                self.om.save_df_to_csv(df=vali_results,file_name=filename)
+                logger.info(f"Saved {scen_name}_trade_validation.csv" )                
 
         if save_file:
             self.om.save_parquet(

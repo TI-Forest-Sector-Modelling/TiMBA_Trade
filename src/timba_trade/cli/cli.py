@@ -67,6 +67,6 @@ def run(save_file:bool, input_dir:Path, output_dir:Path, baci_file_name:Path):
         save_file=save_file,
         path_dict=default_paths,
     )
-    print("\nBilateral trade restults sorted:")
-    res = res.sort_values(by="Export_bilateral",ascending=False)
-    print(res.head(10))
+    #print("\nBilateral trade restults sorted:")
+    #res = res.sort_values(by="Export_bilateral",ascending=False)
+    #print(res.head(10))
