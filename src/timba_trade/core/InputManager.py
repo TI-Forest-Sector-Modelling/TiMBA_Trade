@@ -25,7 +25,7 @@ class InputManager:
 
         file = max(pkl_files, key=lambda f: f.stat().st_mtime)
         scen_name = str(file.stem).split("Sc_")[1]
-        logger.info(f" Load following scenario: {scen_name}")
+        logger.info(f"-Load following scenario: {scen_name}")
 
         with gzip.open(file, "rb") as pkl_file:
             obj = pickle.load(pkl_file)
@@ -34,6 +34,6 @@ class InputManager:
 
     def load_baci_data(self):
         BITRADEPATH = self.baci_dir / self.baci_file_name
-        logger.info(f" Load following file: {self.baci_file_name}")
+        logger.info(f"Load following file: {self.baci_file_name}")
         return pd.read_parquet(BITRADEPATH)
 

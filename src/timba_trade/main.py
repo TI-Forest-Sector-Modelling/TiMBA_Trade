@@ -26,8 +26,6 @@ def main(
         validation=True,
     )
 
-    logging.shutdown()
-
     return ras_df
 
 

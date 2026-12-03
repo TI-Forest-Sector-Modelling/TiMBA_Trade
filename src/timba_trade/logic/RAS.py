@@ -46,7 +46,7 @@ class RAS:
         Runs RAS separately for every commodity in ``df``.
         """
         commodity_groups = list(df.groupby(self.commodity_col, sort=True))
-        logger.debug(f"  Start RAS for {len(commodity_groups)} commodities in '{self.output_dir}'")
+        logger.debug(f"Start RAS for {len(commodity_groups)} commodities in '{self.output_dir}'")
 
         outputs = Parallel(n_jobs=self.n_jobs)(
             delayed(self._fit_commodity)(commodity, group) for commodity, group in commodity_groups
@@ -57,12 +57,12 @@ class RAS:
         for diag in diagnostics:
             if diag["converged"]:
                 logger.debug(
-                    f"  Commodity: {diag['Commodity']}; Converging after {diag['iterations']} "
+                    f"Commodity: {diag['Commodity']}; Converging after {diag['iterations']} "
                     f"iterations (error = {diag['max_row_error']:.2e})"
                 )
             else:
                 logger.warning(
-                    f"  Commodity: {diag['Commodity']}; Max. iterations ({diag['iterations']}) "
+                    f"Commodity: {diag['Commodity']}; Max. iterations ({diag['iterations']}) "
                     f"reached before converging ({diag['max_row_error']:.2e} > error tolerance of {self.tol:.2e})"
                 )
 

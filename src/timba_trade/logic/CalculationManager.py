@@ -21,6 +21,8 @@ class CalcManager:
             inplace=True
         )
 
+        print(df)
+
         self.results = df[[
             "Reporter", "Partner", "Commodity", "Period",
             "X_q_o", "M_q_o", "X_q_p", "M_q_p",

@@ -87,7 +87,7 @@ class ProcessManager:
         merge_keys = ["Reporter","Partner", "Commodity", "Period"]
         bt_result = pd.DataFrame()
         for period in fao_df.Period.unique():
-            logger.info(f" Period: {period}")
+            logger.info(f"Period: {period}")
             fp = fao_df[fao_df.Period==period]
 
             bt_df = bt_df[[

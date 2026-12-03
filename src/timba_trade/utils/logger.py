@@ -1,22 +1,20 @@
-
 import logging
 from datetime import datetime
 
 from timba_trade.paramters.paths import LOG_DIR, init_path
 
-def setup_logging(path_dict:dict):
-    root = logging.getLogger()
 
-    for handler in root.handlers[:]:
-        root.removeHandler(handler)
-        handler.close()
+def setup_logging(path_dict: dict):
+    logger = logging.getLogger("timba_trade")
+    logger.setLevel(logging.DEBUG)
+    logger.propagate = False
+
+    log_dir = LOG_DIR if path_dict["LOG_DIR"] is None else path_dict["LOG_DIR"]
+    init_path(log_dir)
 
     fmt = logging.Formatter(
         "TiMBA_Trade: %(levelname)-8s  %(message)s",
     )
-
-    log_dir = LOG_DIR if path_dict["LOG_DIR"] is None else path_dict["LOG_DIR"]
-    init_path(log_dir)
 
     console = logging.StreamHandler()
     console.setLevel(logging.INFO)
@@ -49,11 +47,16 @@ def setup_logging(path_dict:dict):
             )
         )
 
-    logging.basicConfig(
-        level=logging.DEBUG,
-        handlers=handlers,
-        force=True,
-    )
+    for handler in logger.handlers[:]:
+        if getattr(handler, "_timba_trade_handler", False):
+            logger.removeHandler(handler)
+            handler.close()
+
+    for handler in handlers:
+        handler._timba_trade_handler = True
+        logger.addHandler(handler)
 
     for name in ("joblib", "matplotlib", "PIL", "numba", "urllib3"):
         logging.getLogger(name).setLevel(logging.WARNING)
+
+    return logger
