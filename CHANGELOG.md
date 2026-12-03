@@ -1,6 +1,16 @@
 
 # Changelog
 
+## [0.2.0] - 2026-12-03
+
+### Added
+- Introduced a validation procedure for the RAS system to assess deviations between values before and after the RAS adjustment.
+- Added automatic generation of a validation file in the log directory.
+### Changed
+- Reworked the logging configuration by introducing a dedicated logger for the TiMBA Trade package.
+- Separated Trade module logging from the root logger to prevent duplicate log messages and avoid interference with the main TiMBA logging configuration.
+
+
 ## [0.1.6] - 2026-10-21
 
 ### Fixed
