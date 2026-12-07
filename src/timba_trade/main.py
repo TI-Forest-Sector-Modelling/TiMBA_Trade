@@ -12,8 +12,7 @@ def main(
         save_file:bool=True,
         path_dict:dict=default_paths,
 )->pd.DataFrame:
-
-    #warnings.filterwarnings("ignore", category=pd.errors.SettingWithCopyWarning)
+    
     setup_logging(path_dict=path_dict)
     
     pm = ProcessManager(

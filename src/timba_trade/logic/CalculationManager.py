@@ -21,18 +21,16 @@ class CalcManager:
             inplace=True
         )
 
-        print(df)
-
         self.results = df[[
             "Reporter", "Partner", "Commodity", "Period",
             "X_q_o", "M_q_o", "X_q_p", "M_q_p",
             "P_share_growth","LD_growth"
-        ]]
+        ]].copy()
 
     def clip_shares(self,cols:list,lb_fix:float=None,ub_fix:float=None):
         df = self.results
         for col in cols:
-            df[col] = df[col].replace([np.inf, -np.inf, np.nan], 1)
+            df.loc[:, col] = df[col].replace([np.inf, -np.inf, np.nan], 1)
             q1 = df[col].quantile(0.25)
             q3 = df[col].quantile(0.75)
             iqr = (q3 - q1)
