@@ -16,6 +16,8 @@ CONFIG_PATH = PACKAGEDIR / Path(r"config/user_config.yml")
 BACI_FILE = Path(r"BACI_DATA_as_vector.parquet")
 
 RASPATH = Path(r"E:\GitHub_Projekte\Projekte\P_TiMBA_bilateral\Trade_Module\src\timba_trade\data\output\TiMBA_bilateral_results.parquet")
+ARMINGTONDATAPATH = Path(r"armington_data.parquet")
+ARMINGTONPATH = PACKAGEDIR / INPUT_FOLDER / ARMINGTONDATAPATH
 
 OUTPUT_FOLDER = Path(f"data/output/")
 LOG_FOLDER = Path("logs")
