@@ -341,7 +341,7 @@ other_papers_packaging = {
 other_paper_paperboard = {
     "name": "Other paper and paperboard n.e.s. (not elsewhere specified)",
     "jq_code_02": "10.4",
-    "fao_code": 1683, 
+    "fao_code": 1675, 
     "hs02_codes": [480240,480431,480439,480441,480540,480550,
                     480593,480630,480990,481029,481099,481110,
                     481141,481149,481160,481190,481200,481310,

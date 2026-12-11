@@ -81,8 +81,8 @@ class ProcessManager:
 
         self.start_process(f"Beginn the RAS process")
 
-        fao_df = fao_df.loc[~fao_df["Commodity"].isin([89, 90, 93])]
-        bt_df = bt_df.loc[~bt_df["Commodity"].isin([89, 90, 93])]
+        fao_df = fao_df.loc[~fao_df["Commodity"].isin([89, 90])]
+        bt_df = bt_df.loc[~bt_df["Commodity"].isin([89, 90])]
         
         merge_keys = ["Reporter","Partner", "Commodity", "Period"]
         bt_result = pd.DataFrame()
